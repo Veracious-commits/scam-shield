@@ -213,7 +213,7 @@ The service is CPU-bound. Scale with more containers.
 
 | Not verified | Why |
 |---|---|
-| **The extension inside real Chrome** | the available Chromium cannot load extensions. Load it via `chrome://extensions` |
+| **The extension inside real Chrome** | | Chrome extension | loaded unpacked in real Chrome and used for right-click and popup checks |
 | **`docker build` and `docker compose up`**, Grafana dashboard | no Docker where this was built |
 | **A real transformer fine-tune** | no GPU or Hugging Face access. Use `notebooks/finetune_colab.ipynb` |
 | **GitHub CI** | the workflow's commands were run locally, but the workflow itself has never run |
