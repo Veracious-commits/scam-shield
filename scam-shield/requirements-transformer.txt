@@ -1,0 +1,4 @@
+# Only needed for scamshield/train_transformer.py (needs GPU/Colab and Hugging Face Hub access)
+torch>=2.2
+transformers>=4.40
+accelerate>=0.30

@@ -1,0 +1,27 @@
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-700.woff2") format("woff2"); font-weight: 700; }
+:root { --ground: #edf0ee; --ink: #17212b; --soft: #4a5764; --scam: #b42318; --warn: #8f5500; --safe: #17663f; --focus: #1f5fbf; }
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #12181e; --ink: #e8edf1; --soft: #a6b2bd; --scam: #ff8a7d; --warn: #f0b457; --safe: #62c995; --focus: #7fb0ff; }
+}
+body { width: 360px; margin: 0; padding: 16px; background: var(--ground); color: var(--ink); font: 400 15px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+h1 { font-size: 18px; margin: 0 0 12px; }
+h2 { font-size: 22px; margin: 16px 0 8px; outline: none; }
+label { display: block; font-weight: 700; margin-bottom: 4px; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: transparent; border: 1.5px solid var(--soft); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.row { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+button { font: inherit; font-weight: 700; background: var(--ink); color: var(--ground); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+button[disabled] { opacity: 0.6; }
+a { color: var(--soft); font-size: 13px; }
+.error { color: var(--scam); font-weight: 700; }
+.meter { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
+#fill { height: 100%; width: 0; background: var(--scam); }
+.pct { margin: 6px 0 8px; color: var(--soft); font-size: 13px; }
+ul { margin: 0; padding-left: 18px; }
+li { margin-bottom: 4px; }
+[data-level="scam"] h2 { color: var(--scam); }
+[data-level="suspicious"] h2 { color: var(--warn); }
+[data-level="likely_safe"] h2 { color: var(--safe); }
+[data-level="suspicious"] #fill { background: var(--warn); }
+[data-level="likely_safe"] #fill { background: var(--safe); }

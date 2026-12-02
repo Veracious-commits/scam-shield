@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+models/*.joblib
+models/transformer/
+data/*.csv
+mlruns/
+.env
+mlflow.db
+data/public/
+data/real/
+data/*.db
+*.tsv

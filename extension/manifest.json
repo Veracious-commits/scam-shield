@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Scam Shield",
+  "version": "0.2.0",
+  "description": "Select a suspicious message on any page, right-click, and check it against your Scam Shield server.",
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Scam Shield",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

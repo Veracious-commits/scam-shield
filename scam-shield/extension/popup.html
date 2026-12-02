@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Scam Shield</h1>
+  <label for="msg">Message to check</label>
+  <textarea id="msg" rows="5" maxlength="2000" placeholder="Paste a message, or select text on a page, right-click and choose &quot;Check selection&quot;."></textarea>
+  <div class="row">
+    <button id="check" type="button">Check message</button>
+    <a id="open-web" href="#" target="_blank" rel="noopener">Open full checker</a>
+  </div>
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="result" hidden aria-live="polite">
+    <h2 id="title" tabindex="-1"></h2>
+    <div class="meter"><div id="fill"></div></div>
+    <p id="pct" class="pct"></p>
+    <ul id="reasons"></ul>
+  </section>
+  <script src="api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

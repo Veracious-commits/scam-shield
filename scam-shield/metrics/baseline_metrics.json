@@ -1,0 +1,137 @@
+{
+  "model_version": "baseline-5ab0d40a",
+  "thresholds": {
+    "scam": 0.8,
+    "suspicious": 0.5
+  },
+  "config": {
+    "features": "char+word",
+    "C": 4.0,
+    "compositional": true,
+    "public_data": true,
+    "deployed_refit_on_all": true
+  },
+  "note": "Mostly synthetic data. Hindi/Hinglish/Kannada text needs native-speaker review. Metrics are from the held-out model; the locked test set is evaluated separately with scripts/eval_locked.py.",
+  "results": {
+    "synthetic_heldout_concepts": {
+      "rules_only": {
+        "n": 2071,
+        "scam_precision": 1.0,
+        "scam_recall": 0.6007,
+        "scam_f1": 0.7505,
+        "legit_false_positive_rate": 0.0
+      },
+      "model_only": {
+        "n": 2071,
+        "scam_precision": 0.8979,
+        "scam_recall": 0.9991,
+        "scam_f1": 0.9458,
+        "legit_false_positive_rate": 0.1452
+      },
+      "hybrid": {
+        "n": 2071,
+        "scam_precision": 0.8979,
+        "scam_recall": 0.9991,
+        "scam_f1": 0.9458,
+        "legit_false_positive_rate": 0.1452
+      },
+      "hybrid_strict": {
+        "n": 2071,
+        "scam_precision": 0.9458,
+        "scam_recall": 0.9466,
+        "scam_f1": 0.9462,
+        "legit_false_positive_rate": 0.0693
+      }
+    },
+    "public_heldout": {
+      "rules_only": {
+        "n": 1056,
+        "scam_precision": 1.0,
+        "scam_recall": 0.0397,
+        "scam_f1": 0.0763,
+        "legit_false_positive_rate": 0.0
+      },
+      "model_only": {
+        "n": 1056,
+        "scam_precision": 0.9835,
+        "scam_recall": 0.9444,
+        "scam_f1": 0.9636,
+        "legit_false_positive_rate": 0.0022
+      },
+      "hybrid": {
+        "n": 1056,
+        "scam_precision": 0.9835,
+        "scam_recall": 0.9444,
+        "scam_f1": 0.9636,
+        "legit_false_positive_rate": 0.0022
+      },
+      "hybrid_strict": {
+        "n": 1056,
+        "scam_precision": 1.0,
+        "scam_recall": 0.8492,
+        "scam_f1": 0.9185,
+        "legit_false_positive_rate": 0.0
+      }
+    },
+    "public_heldout_ham_only": {
+      "rules_only": {
+        "n": 930,
+        "scam_precision": 0.0,
+        "scam_recall": 0.0,
+        "scam_f1": 0.0,
+        "legit_false_positive_rate": 0.0
+      },
+      "model_only": {
+        "n": 930,
+        "scam_precision": 0.0,
+        "scam_recall": 0.0,
+        "scam_f1": 0.0,
+        "legit_false_positive_rate": 0.0022
+      },
+      "hybrid": {
+        "n": 930,
+        "scam_precision": 0.0,
+        "scam_recall": 0.0,
+        "scam_f1": 0.0,
+        "legit_false_positive_rate": 0.0022
+      },
+      "hybrid_strict": {
+        "n": 930,
+        "scam_precision": 0.0,
+        "scam_recall": 0.0,
+        "scam_f1": 0.0,
+        "legit_false_positive_rate": 0.0
+      }
+    },
+    "handwritten_dev": {
+      "rules_only": {
+        "n": 30,
+        "scam_precision": 1.0,
+        "scam_recall": 0.3889,
+        "scam_f1": 0.56,
+        "legit_false_positive_rate": 0.0
+      },
+      "model_only": {
+        "n": 30,
+        "scam_precision": 0.9412,
+        "scam_recall": 0.8889,
+        "scam_f1": 0.9143,
+        "legit_false_positive_rate": 0.0833
+      },
+      "hybrid": {
+        "n": 30,
+        "scam_precision": 0.9412,
+        "scam_recall": 0.8889,
+        "scam_f1": 0.9143,
+        "legit_false_positive_rate": 0.0833
+      },
+      "hybrid_strict": {
+        "n": 30,
+        "scam_precision": 0.9375,
+        "scam_recall": 0.8333,
+        "scam_f1": 0.8824,
+        "legit_false_positive_rate": 0.0833
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scam Shield options</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>body { width: auto; max-width: 440px; }</style>
+</head>
+<body>
+  <h1>Scam Shield options</h1>
+  <label for="base">Server address</label>
+  <input id="base" type="url" placeholder="http://localhost:8000" style="width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1.5px solid var(--soft);border-radius:8px;background:transparent;color:inherit">
+  <p class="pct">Selected text is sent only to this address. Use https for any server that is not on your own computer.</p>
+  <div class="row"><button id="save" type="button">Save</button><span id="msg" role="status"></span></div>
+  <script src="api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

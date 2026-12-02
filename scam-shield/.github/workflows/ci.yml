@@ -1,0 +1,50 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - name: Download the optional public dataset (training continues without it if this fails)
+        run: python scripts/fetch_public_data.py
+        continue-on-error: true
+      - run: python -m scamshield.train_baseline   # fails if the metric gate is not met
+      - run: pytest -q
+
+  ui-and-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - run: python -m scamshield.train_baseline --no-gate
+      - name: Start the server
+        run: |
+          RATE_LIMIT_PER_MIN=0 nohup uvicorn scamshield.api:app --port 8000 > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break || sleep 1; done
+      - name: Browser smoke test
+        run: |
+          npm install --no-save puppeteer
+          node scripts/ui_smoke.mjs
+        env:
+          BASE_URL: http://localhost:8000
+      - name: Extension logic tests
+        working-directory: tests/extension
+        run: |
+          npm install
+          npm test
+        env:
+          SCAMSHIELD_URL: http://localhost:8000

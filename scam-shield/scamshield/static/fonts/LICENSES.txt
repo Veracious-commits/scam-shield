@@ -1,0 +1,5 @@
+Fonts bundled so the UI makes no third-party requests. All are licensed under the SIL Open Font License 1.1.
+  Atkinson Hyperlegible  (Braille Institute)       via @fontsource/atkinson-hyperlegible
+  Bricolage Grotesque    (Mathieu Triay)           via @fontsource-variable/bricolage-grotesque
+  Noto Sans Devanagari / Noto Sans Kannada (Google) via @fontsource/noto-sans-*
+License text: https://openfontlicense.org

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Shield: check a suspicious message</title>
+  <meta name="description" content="Paste an SMS, WhatsApp message or UPI request. Scam Shield marks the phrases that look like a scam and explains why. Nothing you paste is stored.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#checker">Skip to the checker</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Scam Shield, home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" class="wm-bg"/><path d="M8 9h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H15l-5 4v-4H8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" class="wm-bubble"/><rect x="9" y="15" width="14" height="4" rx="1" class="wm-mark"/></svg>
+      Scam Shield
+    </a>
+    <nav aria-label="Page">
+      <a href="#how">How it works</a>
+      <a href="#limits">Limits</a>
+      <a href="#report">Report a scam</a>
+    </nav>
+  </header>
+
+  <main id="checker">
+    <div class="intro">
+      <h1>Paste the message you're unsure about.</h1>
+      <p>We mark the phrases that match known scam patterns and tell you how likely the whole message is a scam. Nothing you paste is stored.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="input-col" aria-labelledby="in-label">
+        <label id="in-label" for="msg">Message to check</label>
+        <textarea id="msg" rows="9" maxlength="2000" spellcheck="false" autocomplete="off"
+          placeholder="Paste an SMS, WhatsApp message or UPI request. English, हिन्दी and ಕನ್ನಡ work."></textarea>
+        <div class="field-foot">
+          <p id="field-error" class="field-error" role="alert" hidden></p>
+          <p class="count"><span id="count">0</span> / 2000</p>
+        </div>
+
+        <div class="actions">
+          <button id="check" class="btn-primary" type="button">Check message</button>
+          <button id="clear" class="btn-quiet" type="button">Clear</button>
+          <span class="hint">Ctrl + Enter also works</span>
+        </div>
+
+        <div class="samples">
+          <p id="samples-label">Or try an example</p>
+          <ul aria-labelledby="samples-label">
+            <li><button type="button" class="link-btn" data-sample="cashback">UPI cashback request</button></li>
+            <li><button type="button" class="link-btn" data-sample="kyc">Bank account "blocked"</button></li>
+            <li><button type="button" class="link-btn" data-sample="job">Easy work-from-home job</button></li>
+            <li><button type="button" class="link-btn" data-sample="otp">Genuine bank OTP</button></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="result-col" aria-labelledby="result-heading" aria-live="polite">
+        <h2 id="result-heading" class="sr-only">Result</h2>
+
+        <div id="status" class="status" hidden>Checking the message…</div>
+        <p id="net-error" class="net-error" role="alert" hidden></p>
+
+        <div id="empty" class="empty">
+          <p class="empty-lede">This is what you'll get back. Suspicious phrases are marked, and each one is explained.</p>
+          <div class="bubble bubble-demo is-in" aria-label="Example of a marked message">
+            <p>
+              <mark data-i="0">Cashback<sup>1</sup></mark> of Rs 499 is waiting. Enter your UPI <mark data-i="1">PIN<sup>2</sup></mark> to <mark data-i="2">receive<sup>3</sup></mark> it.
+            </p>
+          </div>
+          <p class="empty-note">Example only. A UPI PIN is needed to send money, never to receive it. Paste your own message on the left.</p>
+        </div>
+
+        <article id="result" class="result" hidden>
+          <div id="verdict" class="verdict" data-level="scam">
+            <h3 id="verdict-title" tabindex="-1"></h3>
+            <p id="verdict-sub"></p>
+            <p id="verdict-type" class="verdict-type" hidden></p>
+          </div>
+
+          <div class="meter-wrap">
+            <div id="meter" class="meter" role="img" aria-label="">
+              <div class="meter-fill"></div>
+              <span class="tick tick-50"></span>
+              <span class="tick tick-80"></span>
+            </div>
+            <div class="meter-scale" aria-hidden="true">
+              <span>0</span><span class="s50">50 warn</span><span class="s80">80 scam</span><span>100</span>
+            </div>
+            <p class="meter-caption"><strong id="pct"></strong> estimated scam likelihood. <span id="mode-note"></span></p>
+          </div>
+
+          <h3 id="bubble-title" class="block-title">The message, marked</h3>
+          <div class="bubble"><p id="bubble-text"></p></div>
+
+          <h3 class="block-title">Why</h3>
+          <ol id="reasons" class="reasons"></ol>
+          <p id="no-reasons" class="muted" hidden></p>
+
+          <h3 class="block-title">What to do now</h3>
+          <ul id="actions" class="todo"></ul>
+
+          <div class="feedback" id="feedback">
+            <p class="feedback-q">Is this verdict wrong?</p>
+            <div class="feedback-row">
+              <button type="button" class="btn-quiet" data-label="scam">It's a scam</button>
+              <button type="button" class="btn-quiet" data-label="legit">It's genuine</button>
+            </div>
+            <label class="consent">
+              <input type="checkbox" id="consent">
+              <span>Also send this message to help improve detection. Optional; without this, the message text is not kept.</span>
+            </label>
+            <p id="fb-thanks" class="fb-thanks" role="status" hidden></p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <section class="prose" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p>Two checks run on every message. A model trained on scam and genuine messages estimates the likelihood. Separately, pattern rules look for specific tricks, such as asking for a UPI PIN to <em>receive</em> money, "digital arrest" threats, or shortened links in a bank message. The rules are what produce the marked phrases and the reasons. If a rule finds something that is never legitimate, the verdict is raised to at least "very likely".</p>
+  </section>
+
+  <section class="prose" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">What this can't tell you</h2>
+    <p>The model was trained mostly on synthetic examples, so it will miss new kinds of scam and will sometimes flag genuine messages. Treat the result as a second opinion, not a ruling. It only sees the text: a real OTP message looks fine even if someone on the phone is pushing you to read it out. If anything asks for money, a code or a PIN, confirm through the bank's official app or the number on your card.</p>
+  </section>
+
+  <section class="prose" id="report" aria-labelledby="report-h">
+    <h2 id="report-h">If you've already paid or shared a code</h2>
+    <p>Call the national cybercrime helpline <a href="tel:1930">1930</a> as soon as you can and file a complaint at <a href="https://cybercrime.gov.in" rel="noopener noreferrer">cybercrime.gov.in</a>. Tell your bank at the same time so they can try to stop the transfer.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Scam Shield runs on this server. Checking a message does not store or log it. Fonts are self-hosted, and this page makes no third-party requests.</p>
+  </footer>
+</body>
+</html>
